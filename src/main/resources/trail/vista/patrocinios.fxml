@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.lang.String?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="trail.controlador.PatrociniosController"
+      stylesheets="@estilos.css" spacing="8" prefWidth="780" prefHeight="660">
+    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+    <Label text="Carrera (seleccionada en el formulario de carreras)" styleClass="etiqueta"/>
+    <Label fx:id="lblCarrera" maxWidth="Infinity" styleClass="destacado"/>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="Patrocinios" styleClass="etiqueta"/>
+            <ListView fx:id="lstPatrocinios" VBox.vgrow="ALWAYS"/>
+            <HBox spacing="6" alignment="CENTER_LEFT">
+                <Button text="Calcular total" onAction="#calcularTotal" styleClass="boton, azul"/>
+                <Label text="Total patrocinado (€):" styleClass="etiqueta"/>
+                <Label fx:id="lblTotal" text="-"/>
+            </HBox>
+        </VBox>
+
+        <VBox spacing="10" prefWidth="320" minWidth="320">
+            <Label text="Datos del patrocinio" styleClass="etiqueta"/>
+            <ComboBox fx:id="cbPatrocinador" promptText="Patrocinador" maxWidth="Infinity"/>
+            <ComboBox fx:id="cbTipo" promptText="Tipo" maxWidth="Infinity">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="principal"/>
+                        <String fx:value="colaborador"/>
+                        <String fx:value="proveedor"/>
+                    </FXCollections>
+                </items>
+            </ComboBox>
+            <TextField fx:id="txtImporte" promptText="Importe en euros"/>
+            <Button text="Insertar patrocinio" onAction="#insertar" maxWidth="Infinity" styleClass="boton, verde"/>
+            <Button text="Modificar importe" onAction="#modificarImporte" maxWidth="Infinity" styleClass="boton, azul"/>
+            <Button text="Limpiar" onAction="#limpiar" maxWidth="Infinity"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="8">
+        <Button text="Eliminar patrocinio" onAction="#eliminar" styleClass="boton, rojo"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Volver a carreras" onAction="#volver" styleClass="boton, azul"/>
+    </HBox>
+
+    <VBox spacing="3" styleClass="restricciones" minHeight="-Infinity">
+        <Label text="Restricciones" styleClass="etiqueta"/>
+        <Label text="• El importe debe ser un entero mayor que 0, al insertar y al modificar." wrapText="true"/>
+        <Label text="• Un patrocinador no puede repetirse en la misma carrera." wrapText="true"/>
+        <Label text="• Solo puede haber un patrocinador principal por carrera." wrapText="true"/>
+        <Label text="• Para modificar o eliminar hay que seleccionar un patrocinio." wrapText="true"/>
+    </VBox>
+</VBox>

@@ -1,0 +1,8 @@
+.etiqueta { -fx-font-weight: bold; }
+.destacado { -fx-background-color: #e6e6e6; -fx-padding: 8; -fx-font-size: 14px; }
+.boton { -fx-text-fill: white; -fx-padding: 7 16 7 16; }
+.verde { -fx-background-color: #2e7d32; }
+.rojo { -fx-background-color: #c62828; }
+.azul { -fx-background-color: #1565c0; }
+.boton:hover { -fx-opacity: 0.85; }
+.restricciones { -fx-background-color: #fff8e1; -fx-border-color: #f9a825; -fx-padding: 8 10 8 10; }

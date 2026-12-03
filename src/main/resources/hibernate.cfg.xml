@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+    <session-factory>
+        <!-- Conexión: cambia usuario y contraseña según tu instalación -->
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/trail?serverTimezone=Europe/Madrid</property>
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password"></property>
+
+        <!-- La base de datos se crea con sql/trail.sql; Hibernate solo comprueba el mapeo -->
+        <property name="hibernate.hbm2ddl.auto">validate</property>
+
+        <!-- Muestra las consultas en consola -->
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+
+        <!-- Entidades -->
+        <mapping class="trail.modelo.Organizador"/>
+        <mapping class="trail.modelo.Carrera"/>
+        <mapping class="trail.modelo.Corredor"/>
+        <mapping class="trail.modelo.Inscripcion"/>
+        <mapping class="trail.modelo.Patrocinador"/>
+        <mapping class="trail.modelo.Patrocinio"/>
+    </session-factory>
+</hibernate-configuration>

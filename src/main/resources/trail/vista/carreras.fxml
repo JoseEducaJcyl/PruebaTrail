@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="trail.controlador.CarrerasController"
+      stylesheets="@estilos.css" spacing="8" prefWidth="780" prefHeight="660">
+    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+    <Label text="Nombre de la carrera" styleClass="etiqueta"/>
+    <TextField fx:id="txtNombre"/>
+
+    <HBox spacing="10">
+        <VBox spacing="4">
+            <Label text="Distancia (km)" styleClass="etiqueta"/>
+            <TextField fx:id="txtDistancia" prefWidth="130"/>
+        </VBox>
+        <VBox spacing="4">
+            <Label text="Fecha" styleClass="etiqueta"/>
+            <DatePicker fx:id="dpFecha" prefWidth="180"/>
+        </VBox>
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="Organizador" styleClass="etiqueta"/>
+            <ComboBox fx:id="cbOrganizador" maxWidth="Infinity"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="8">
+        <Button text="Insertar nueva" onAction="#insertar" styleClass="boton, verde"/>
+        <Button text="Eliminar seleccionada" onAction="#eliminar" styleClass="boton, rojo"/>
+        <Button text="Limpiar" onAction="#limpiar"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Inscripciones" onAction="#abrirInscripciones" styleClass="boton, azul"/>
+        <Button text="Patrocinios" onAction="#abrirPatrocinios" styleClass="boton, azul"/>
+    </HBox>
+
+    <TableView fx:id="tblCarreras" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colNombre" text="Carrera" prefWidth="260"/>
+            <TableColumn fx:id="colDistancia" text="Distancia (km)" prefWidth="110"/>
+            <TableColumn fx:id="colFecha" text="Fecha" prefWidth="110"/>
+            <TableColumn fx:id="colOrganizador" text="Organizador" prefWidth="215"/>
+        </columns>
+    </TableView>
+
+    <VBox spacing="3" styleClass="restricciones" minHeight="-Infinity">
+        <Label text="Restricciones" styleClass="etiqueta"/>
+        <Label text="• Todos los campos son obligatorios y la distancia debe ser un entero mayor que 0." wrapText="true"/>
+        <Label text="• No se puede eliminar una carrera con inscripciones." wrapText="true"/>
+        <Label text="• Al eliminar una carrera se borran en cascada sus patrocinios." wrapText="true"/>
+    </VBox>
+</VBox>
